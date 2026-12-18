@@ -19,10 +19,10 @@ const mine=()=>{try{return JSON.parse(localStorage.sk_mine||'[]')}catch{return[]
 const sold=e=>D.tickets.filter(t=>t.ev==e).length;
 
 /* ---------- CLIENT ---------- */
-function entry(){app.innerHTML=`<div class=en><small>Welcom to SKTYYY</small><img src=assets/logo.jpg class=lg alt=SKTYYY><button onclick=store()>ENTRER</button></div>`}
+function entry(){app.innerHTML=`<div class=en><small>Welcom to SKTYYY</small><img src=logo.jpg class=lg alt=SKTYYY><button onclick=store()>ENTRER</button></div>`}
 async function store(){await load();
  const ev=D.events.filter(e=>e.on),n=cart.reduce((a,b)=>a+b.qty,0);
- app.innerHTML=`<img src=assets/logo.jpg class=lg alt=SKTYYY><h2>STORE</h2><div class=grid>${D.products.map(card).join('')}</div>
+ app.innerHTML=`<img src=logo.jpg class=lg alt=SKTYYY><h2>STORE</h2><div class=grid>${D.products.map(card).join('')}</div>
  ${ev.length?`<h2>SKTYYY EVENTS</h2>${ev.map(evc).join('')}`:''}${minesH()}
  <p class=n>${C.WA.map(w=>`<a href="https://wa.me/${w}">WhatsApp +${w}</a>`).join(' · ')}<br>Problème de paiement ou de livraison : écrivez-nous.</p>
  <button onclick=store()>ACTUALISER</button>${n?`<button class=bar onclick="co('store')">PANIER (${n})</button>`:''}`}
@@ -71,8 +71,8 @@ async function admin(){await load();const s=sessionStorage.sk_me;me=s?JSON.parse
  if(!me)return login();
  const tabs=me.role=='patron'?['orders','products','events','revenue','scan','users','logs']:me.role=='gest'?['orders','products']:['scan'];
  if(!tabs.includes(tab))tab=tabs[0];
- app.innerHTML=`<img src=assets/logo.jpg class=lg alt=SKTYYY><p class=n>${esc(me.name)} · ${me.role}</p><nav>${tabs.map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';admin()">${LAB[t]}</button>`).join('')}<button onclick=out()>QUITTER</button></nav><div id=v></div>`;V[tab]()}
-function login(){const first=!D.users.length;app.innerHTML=`<img src=assets/logo.jpg class=lg alt=SKTYYY><h2>ADMIN</h2>${first?'<input id=nm placeholder="Nom">':''}<input id=cd placeholder="Code d'installation" autocomplete=off><input id=pw type=password placeholder="Mot de passe"><button onclick=doLogin()>${first?'CRÉER LE COMPTE PATRON':'CONNEXION'}</button>`}
+ app.innerHTML=`<img src=logo.jpg class=lg alt=SKTYYY><p class=n>${esc(me.name)} · ${me.role}</p><nav>${tabs.map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';admin()">${LAB[t]}</button>`).join('')}<button onclick=out()>QUITTER</button></nav><div id=v></div>`;V[tab]()}
+function login(){const first=!D.users.length;app.innerHTML=`<img src=logo.jpg class=lg alt=SKTYYY><h2>ADMIN</h2>${first?'<input id=nm placeholder="Nom">':''}<input id=cd placeholder="Code d'installation" autocomplete=off><input id=pw type=password placeholder="Mot de passe"><button onclick=doLogin()>${first?'CRÉER LE COMPTE PATRON':'CONNEXION'}</button>`}
 async function doLogin(){const cd=val('cd'),raw=$('#pw').value,pw=await sha(raw);
  if(!D.users.length){if(cd!=C.ADMIN_SETUP_CODE||raw.length<6)return alert('Code invalide ou mot de passe trop court (6 min)');me={id:uid('U'),code:cd,name:val('nm')||'Patron',role:'patron',pw};await save('users',me)}
  else{const u=D.users.find(x=>x.code==cd&&x.pw==pw);if(!u)return alert('Identifiants invalides');me=u}
