@@ -1,0 +1,38 @@
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#fff;font:14px/1.4 system-ui,-apple-system,sans-serif;padding:12px 12px 90px;min-height:100vh}
+.bg{position:fixed;bottom:30px;left:0;right:0;text-align:center;font-size:9px;opacity:.07;pointer-events:none}
+footer{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:9px;opacity:.5;pointer-events:none}
+.lg{height:44px;display:block;margin:6px auto}
+h2{text-align:center;letter-spacing:4px;margin:16px 0 10px;font-size:15px;font-weight:600}
+.en{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0 10px}
+.en small{font-size:10px;letter-spacing:2px;opacity:.7}
+.en .lg{height:56px}
+.en button{width:auto;padding:7px 28px;font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c{border:1px solid #333;padding:8px;display:flex;flex-direction:column;gap:5px;margin-bottom:0}
+.c img{width:100%;aspect-ratio:1;object-fit:cover;background:#111}
+.c span,.c b{font-size:13px}
+small,.n{font-size:11px;opacity:.75}
+.n{margin:8px 0}
+em{font-style:normal;font-size:10px;letter-spacing:1px}
+.no{opacity:.5}
+button,input,select,textarea{background:#000;color:#fff;border:1px solid #fff;padding:9px;font:inherit;width:100%;border-radius:0;margin:3px 0}
+button{cursor:pointer;letter-spacing:2px;font-size:12px}
+button:active{background:#fff;color:#000}
+button.on{background:#fff;color:#000}
+input:focus,select:focus,button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.bar{position:fixed;left:12px;right:12px;bottom:40px;width:auto;background:#fff;color:#000;font-weight:700;z-index:5}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:10px}
+nav button{padding:7px;font-size:10px}
+.pending{color:#f90}.confirmed{color:#3c3}.refused{color:#f33}
+a{color:#fff}
+.c+.c,.c+h2{margin-top:10px}
+#v>.c{margin-bottom:10px}
+.ov{position:fixed;inset:0;background:#000d;overflow:auto;padding:12px;z-index:9}
+.ov canvas{width:100%;max-width:420px;display:block;margin:0 auto 8px;border:1px solid #444}
+.res{font-size:22px;text-align:center;padding:16px;margin-top:8px;border:1px solid #fff}
+video{width:100%;max-height:260px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+td,th{border:1px solid #333;padding:5px;text-align:left}
+.usr{position:fixed;right:8px;bottom:6px;width:30px;height:30px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border:1px solid #444;opacity:.55;z-index:6}
+.gb{max-width:260px;margin:30vh auto 0}
